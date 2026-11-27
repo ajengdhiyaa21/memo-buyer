@@ -12569,6 +12569,8 @@ export default function SupplierMemoWizard() {
         sewaMode === "perpanjang" && Boolean(selectedSewaId)
 
       if (pendapatan.jenis === "event-blbms" || pendapatan.jenis === "sewa") {
+        const usesMediaDetailDueDate =
+          pendapatan.eventBentuk === "Media Display Produk"
         const dueDateField =
           pendapatan.jenis === "sewa"
             ? "sewaTanggalJatuhTempo"
@@ -12578,7 +12580,8 @@ export default function SupplierMemoWizard() {
             ? pendapatan.sewaTanggalJatuhTempo
             : pendapatan.eventTanggalJatuhTempo
 
-        if (!dueDate) e[dueDateField] = "Tanggal jatuh tempo wajib diisi."
+        if (!usesMediaDetailDueDate && !dueDate)
+          e[dueDateField] = "Tanggal jatuh tempo wajib diisi."
       }
 
       // Existing event media data is already carried over from the selected lease.
